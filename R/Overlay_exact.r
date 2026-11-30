@@ -7,7 +7,8 @@
 #' - Requires that all points and polygons each have a unique identifier column.
 #' - If observations are not unique (e.g., panel data), use only one timepoint per function call (e.g., all voters in one year, then all voters in the next year, etc...).
 #' - Returns a match that assigns **one** polygon to each point: the polygon the point is in.
-#' - To return multiple polygons per point, you will need to modify the code. To match voters in more than one or no polygons to their closest polygon, use the normal `overlay()` function instead.
+#' - To return multiple polygons per point, you will need to modify the code. 
+#' - To match voters in more than one or no polygons to their closest polygon, use the normal `overlay()` function instead.
 #'
 #' @param points sf object containing point geometries for units (e.g., voter locations).
 #' @param polygons sf object containing polygon geometries (e.g., school districts).

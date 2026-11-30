@@ -1,23 +1,24 @@
 # Metadata ----
 # Authors: Adam Shepardson
 # Contact: apshepardson@albany.edu
-# Date Last Edited: 07/17/2026
+# Date Last Edited: 11/30/2026
 # Purpose: Test QOR package functions
 
 # Path
-local_path <- "~/GitHub/Academic/QOR/" # Linux path
+#local_path <- "~/GitHub/Academic/QOR/" # Linux path
+local_path <- "/Users/adamshep/Documents/GitHub/QOR/" # Mac path
 library(tidyverse)
 
 # Download necessary files for testing (too big to store on GitHub)
 source(paste0(local_path, "data-raw/download_data.r"))
 
 # Re-compile package and load QOR
-devtools::document("~/GitHub/Academic/QOR")
-devtools::load_all("~/GitHub/Academic/QOR")
+devtools::document(local_path)
+devtools::load_all(local_path)
     
 # Re-compile github website (local testing)
-pkgdown::clean_site("~/GitHub/Academic/QOR")
-pkgdown::build_site("~/GitHub/Academic/QOR")
+pkgdown::clean_site(local_path)
+pkgdown::build_site(local_path)
 
 # Push website to GitHub
 usethis::use_pkgdown_github_pages()

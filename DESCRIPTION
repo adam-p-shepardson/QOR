@@ -30,7 +30,7 @@ Suggests:
     rgl,
     here
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 VignetteBuilder: knitr
 URL: https://adam-p-shepardson.github.io/QOR, https://github.com/adam-p-shepardson/QOR, https://adam-p-shepardson.github.io/QOR/
 BugReports: https://github.com/adam-p-shepardson/QOR/issues
+Config/roxygen2/version: 8.1.0

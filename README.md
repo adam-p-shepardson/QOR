@@ -18,7 +18,7 @@ Leverage the U.S. Census Geocoder (or any Geocoding sevice of your choice) to tr
    
 2. Overlay
 
-Superimpose school district shapefiles onto voter point geometries and exploit spatial object intersections to match voters with districts. The `overlay()` function takes in point geometries (voter locations) and polygon geometries (school district boundaries) with unique identifer columns, and returns a dataset that matches each point to one polygon. For edge cases where points fall within multiple polygons or no polygons, the function calculates distances to polygon internal points and assigns points to the nearest polygon.
+Superimpose school district shapefiles onto voter point geometries and exploit spatial object intersections to match voters with districts. The `overlay()` function takes in point geometries (voter locations) and polygon geometries (school district boundaries) with unique identifer columns, and returns a dataset that matches each point to one polygon. For edge cases where points fall within multiple polygons or no polygons, the function calculates distances to polygon internal points and assigns points to the nearest polygon. Alternatively, `overlay_exact()` does not handle these edge cases and only returns exact matches.
 
 3. Recover
 
