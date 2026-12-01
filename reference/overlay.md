@@ -48,8 +48,9 @@ overlay(
 
 - FIPS_code:
 
-  State FIPS code to filter NCES or other school district shapefiles
-  (default: NULL, which means no filtering by state).
+  State FIPS code (as character; e.g., "09") to filter NCES or other
+  school district shapefiles (default: NULL, which means no filtering by
+  state).
 
 - FIPS_col:
 

@@ -48,7 +48,9 @@ geometries (school district boundaries) with unique identifer columns,
 and returns a dataset that matches each point to one polygon. For edge
 cases where points fall within multiple polygons or no polygons, the
 function calculates distances to polygon internal points and assigns
-points to the nearest polygon.
+points to the nearest polygon. Alternatively,
+[`overlay_exact()`](https://adam-p-shepardson.github.io/QOR/reference/overlay_exact.md)
+does not handle these edge cases and only returns exact matches.
 
 3.  Recover
 

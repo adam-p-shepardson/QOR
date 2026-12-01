@@ -66,9 +66,12 @@ query(
 
   Year of the data (preferably numeric) for use with "census" method.
   (default: NULL, which throws an error). Program was designed for years
-  2007 through 2025 using the "census" method. Years \<= 2010 will use
-  the 2010 Census database, and years \> 2025 will use the current
-  Census database.
+  2013 through 2025 using the "census" method. Years \<= 2010 will use
+  the 2010 Census vintage for any geometries that users want to change
+  our code to return, and years \> 2025 will use the current vintage.
+  Users should note that these vintages change non-address geometries
+  that our code can be modified to keep, but the Census API is limited
+  in its ability to swap out underlying address databases.
 
 - method:
 

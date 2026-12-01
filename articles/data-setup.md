@@ -23,7 +23,7 @@ local_path <- here::here() # replace with your local path to the QOR folder if n
 
 In the provided example, we download zipped (.zip file) versions of:
 
-- extracts: Anonymized 2022 voter registration extract sample (~0.05%)
+- extracts: Anonymized 2022 voter registration extract sample (~0.5%)
   for North Carolina
 - zip_codes: National zip code shapefiles from the U.S. Census Bureau
 - state_shape: State boundary shapefile from the North Carolina
