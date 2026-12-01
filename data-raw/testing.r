@@ -14,10 +14,14 @@ source(paste0(local_path, "data-raw/download_data.r"))
 
 # Re-compile package and load QOR
 devtools::document(local_path)
+pkgdown::build_reference(local_path)
 devtools::load_all(local_path)
     
 # Re-compile github website (local testing)
 pkgdown::clean_site(local_path)
+pandoc::pandoc_activate()
+#rmarkdown::pandoc_exec() %>% dirname()
+#usethis::edit_r_environ() # only needed once
 pkgdown::build_site(local_path)
 
 # Push website to GitHub

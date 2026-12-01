@@ -42,5 +42,6 @@ reference:
   contents:
   - query
   - overlay
+  - overlay_exact
   - recover
 

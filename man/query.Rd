@@ -34,7 +34,7 @@ query(
 
 \item{units_per_batch}{Number of units to geocode in each batch (default: 4000). Internet connectivity and API limits determine possibility of larger (or smaller) batches. The Census theoretically allows batches of up to 10,000 addresses, but we have found that smaller batches are less likely to be rejected by the API.}
 
-\item{year}{Year of the data (preferably numeric) for use with "census" method. (default: NULL, which throws an error). Program was designed for years 2007 through 2025 using the "census" method. Years <= 2010 will use the 2010 Census database, and years > 2025 will use the current Census database.}
+\item{year}{Year of the data (preferably numeric) for use with "census" method. (default: NULL, which throws an error). Program was designed for years 2013 through 2025 using the "census" method. Years <= 2010 will use the 2010 Census vintage for any geometries that users want to change our code to return, and years > 2025 will use the current vintage. Users should note that these vintages change non-address geometries that our code can be modified to keep, but the Census API is limited in its ability to swap out underlying address databases.}
 
 \item{method}{Geocoding method to use (default: "census"). See methods from \code{tidygeocoder::geocode()}. We recommend "census" for best cost (free) and batch geocoding, and it is the only supported method currently. You may need to adjust parts of code that select outputs if using different method, and not all methods may support the batch coding that we use by default.}
 
