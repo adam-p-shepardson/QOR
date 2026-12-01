@@ -14,7 +14,7 @@
 #' @param point_id Name of the column in the points sf object that contains unique identifiers for each point (default: "point_id"). Preferably as string.
 #' @param polygon_id Name of the column in the polygons sf object that contains unique identifiers for each polygon (default: "polygon_id"). Preferably as string.
 #' @param used_NCES Boolean indicating whether the user input NCES school district shapefiles or other shapefiles with a state FIPS_code as the polygons (default: FALSE).
-#' @param FIPS_code State FIPS code to filter NCES or other school district shapefiles (default: NULL, which means no filtering by state).
+#' @param FIPS_code State FIPS code (as character; e.g., "09") to filter NCES or other school district shapefiles (default: NULL, which means no filtering by state).
 #' @param FIPS_col Column name in your dataset containing FIPS_code. Preferably should be a character/string variable (default: NULL, which means no filtering by state).
 #'
 #' @return A tibble with three columns: point_id (string), polygon_id (string), and distance (based on units CRS; only for points not in just one polygon). Each point_id is matched to one polygon_id.
