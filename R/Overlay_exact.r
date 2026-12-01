@@ -1,6 +1,6 @@
 #' Match Point Geometries to Polygon Geometries (e.g., Voter Locations to School Districts)
 #'
-#' The `overlay_exact()` function performs the "Overlay" (Step 2) operation from the QOR Method, but only allows exact one-to-one voter-to-district matches.
+#' The `overlay_exact()` function performs the "Overlay" (Step 2) operation from the QOR Method, but only allows exact one-to-one voter-to-district matches with no edge case handling.
 #'
 #' This function:
 #' - Matches point geometries (e.g., voter locations) to polygon geometries (e.g., school districts) using spatial intersections and distances.
@@ -50,6 +50,8 @@ overlay_exact <- function(points = NULL, polygons = NULL, point_id = "point_id",
     stop("If you provide a value for FIPS_col, you must also provide a value for FIPS_code to filter your polygons dataset by state.")
   } else if (!is.null(FIPS_col) && !FIPS_col %in% names(polygons)) {
     stop(paste("The FIPS_col ('", FIPS_col, "') provided was not found in the polygons dataset.", sep = ""))
+  } else if (!is.null(FIPS_code) && (!is.character(FIPS_code) || nchar(FIPS_code) != 2)) {
+    stop("FIPS_code must be a two-digit character string (e.g., '09', '37').")
   } else { # Can proceed after equalizing crs
     # Clean up geometries
     points <- points %>%
@@ -91,7 +93,6 @@ overlay_exact <- function(points = NULL, polygons = NULL, point_id = "point_id",
   
   ## For every id, filter down to the polygon that they are in. If they truly straddle the line between two, use the closest one (based on internal point)
   intersections <- sf::st_intersects(points, polygons) # store all intersections 
-  polygons_internal <- sf::st_point_on_surface(polygons) # creates a point on the internal surface of each polygon, which is used to calculate distances to ids
 
   # I only need the distances for ids who are in no or multiple polygons
   # Inspired by: https://gis.stackexchange.com/questions/394954/r-using-st-intersects-to-classify-points-inside-outside-and-within-a-buffer
@@ -101,24 +102,6 @@ overlay_exact <- function(points = NULL, polygons = NULL, point_id = "point_id",
   in_onedistrict <- points$point_id[in_onedistrict]
   in_nodistricts <- points$point_id[in_nodistricts]
   in_multipledistricts <- points$point_id[in_multipledistricts]
-  
-  calculate_these <- points %>%
-    dplyr::filter(., !.data$point_id %in% in_onedistrict)
-  
-  distances <- sf::st_distance(calculate_these, polygons_internal)
-  
-  colnames(distances) <- polygons_internal$polygon_id
-  rownames(distances) <- calculate_these$point_id
-  
-  rm(calculate_these)
-  
-  distances <- as.data.frame(distances, check.names = FALSE) #  now have a non-tidy dataframe where columns are polygon_ids, rownames are point_ids, and cells are the distances between the two
-  
-  # Change distances to tidy format
-  distances <- rownames_to_column(distances, "point_id") 
-  distances <- distances %>% 
-    tidyr::pivot_longer(cols = -"point_id", names_to = "polygon_id", values_to = "distance") 
-  distances$distance <- as.numeric(distances$distance) # remove units so that minimum calculation works. Note: all values still in m (meters) by default
 
   # Print the point_ids for any points in multiple or no polygons
   if(length(in_multipledistricts) > 0) {
@@ -132,7 +115,7 @@ overlay_exact <- function(points = NULL, polygons = NULL, point_id = "point_id",
   
   ## For each point_id, extract the polygon that they are in, or the closest one otherwise
   # Instantiate dataset for storing final matches (already length of all point_ids)
-  districtset <- dplyr::tibble(point_id = points$point_id, polygon_id = NA, distance = NA)
+  districtset <- dplyr::tibble(point_id = points$point_id, polygon_id = NA)
   
   tictoc::tic("Runtime: Point-Polygon Matching Loop")
   id_count <- 0
@@ -149,7 +132,7 @@ overlay_exact <- function(points = NULL, polygons = NULL, point_id = "point_id",
     } 
 
   districtset <- districtset %>% dplyr::filter(.data = ., !.data$point_id %in% c(in_multipledistricts, in_nodistricts)) # can't use these for matching when we need an exact, one-to-one voter-to-district match
-  rm(distances, intersections, id_count) # free up RAM
+  rm(intersections, id_count) # free up RAM
   
   gc() # garbage collection
   
