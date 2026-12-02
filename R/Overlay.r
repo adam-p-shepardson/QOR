@@ -107,8 +107,8 @@ overlay <- function(points = NULL, polygons = NULL, point_id = "point_id", polyg
     dplyr::filter(., !.data$point_id %in% in_onedistrict)
   
   distances <- sf::st_distance(calculate_these, polygons_internal)
-  distances <- matrix(as.numeric(distances), nrow = nrow(distances),
-                            dimnames = list(calculate_these$point_id, polygons_internal$polygon_id))
+  distances <- matrix(as.numeric(distances), nrow = nrow(distances), ncol = ncol(distances),
+                    dimnames = list(calculate_these$point_id, polygons_internal$polygon_id))
   distances <- as.data.frame(distances, check.names = FALSE) #  now have a non-tidy dataframe where columns are polygon_ids, rownames are point_ids, and cells are the distances between the two
   rm(calculate_these)
 

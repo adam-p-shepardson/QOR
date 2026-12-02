@@ -136,7 +136,7 @@ recover <- function(units = NULL, polygons = NULL, zipcodes = NULL, unit_id = "u
   statedistances <- sf::st_distance(statezips_center, statedistricts_internal)
   
   # Create dataset of distances between centroids and internal points
-  statedistances <- matrix(as.numeric(statedistances), nrow = nrow(statedistances),
+  statedistances <- matrix(as.numeric(statedistances), nrow = nrow(statedistances), ncol = ncol(statedistances),
                             dimnames = list(statezips_center$postalcode, statedistricts_internal$polygon_id))
   statedistances <- as.data.frame(statedistances, check.names = FALSE)
   
