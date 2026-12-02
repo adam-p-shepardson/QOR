@@ -33,7 +33,7 @@ overlay_exact(
 A tibble with two columns: point_id (string), and polygon_id (string). Each point_id is matched to one polygon_id.
 }
 \description{
-The \code{overlay_exact()} function performs the "Overlay" (Step 2) operation from the QOR Method, but only allows exact one-to-one voter-to-district matches.
+The \code{overlay_exact()} function performs the "Overlay" (Step 2) operation from the QOR Method, but only allows exact one-to-one voter-to-district matches with no edge case handling.
 }
 \details{
 This function:
