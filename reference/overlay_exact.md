@@ -2,7 +2,7 @@
 
 The `overlay_exact()` function performs the "Overlay" (Step 2) operation
 from the QOR Method, but only allows exact one-to-one voter-to-district
-matches.
+matches with no edge case handling.
 
 ## Usage
 
