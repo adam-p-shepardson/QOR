@@ -62,9 +62,11 @@ units_per_batch = 4000, year = NULL, method = "census", sleep_time = 2, unit_zip
         colnames(units)[colnames(units) == street] <- "strt"
         colnames(units)[colnames(units) == city] <- "cty"
         colnames(units)[colnames(units) == state] <- "ste"
+        cols_to_keep <- c("unit_id", "strt", "cty", "ste")
         
         if(!is.null(unit_zip) && unit_zip %in% names(units)) { 
             colnames(units)[colnames(units) == unit_zip] <- "postalcode"
+            cols_to_keep <- c("unit_id", "strt", "cty", "ste", "postalcode")
             if(!is.character(units$postalcode)) {
                 units$postalcode <- as.character(units$postalcode)
             }
@@ -93,6 +95,7 @@ units_per_batch = 4000, year = NULL, method = "census", sleep_time = 2, unit_zip
     grp_assign <- rep(1:unitgroups, ceiling(nrow(units) / unitgroups)) # repeat 1 through # unitgroups the desired # of times
     grp_assign <- grp_assign[1:nrow(units)] # Since I round the group number, need to chop off some of the extra integers to match length of units
     units <- units %>%
+        dplyr::select(., dplyr::all_of(cols_to_keep)) %>% # keep only the columns we need for geocoding
         dplyr::mutate(., s_2_1_1_1_1 = grp_assign) # Each obs. is now flagged to be put into a sample group
   
     # create sample groups, store in list

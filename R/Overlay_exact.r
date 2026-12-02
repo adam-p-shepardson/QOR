@@ -48,6 +48,8 @@ overlay_exact <- function(points = NULL, polygons = NULL, point_id = "point_id",
     stop("If you provide a value for FIPS_code, you must also provide the name of the column containing state FIPS codes in your polygons dataset (FIPS_col).")
   } else if (is.null(FIPS_code) && !is.null(FIPS_col)) {
     stop("If you provide a value for FIPS_col, you must also provide a value for FIPS_code to filter your polygons dataset by state.")
+  } else if (!is.null(FIPS_code) && (!is.character(FIPS_code) || nchar(FIPS_code) != 2)) {
+    stop("FIPS_code must be a two-digit character string (e.g., '09', '37').")
   } else if (!is.null(FIPS_col) && !FIPS_col %in% names(polygons)) {
     stop(paste("The FIPS_col ('", FIPS_col, "') provided was not found in the polygons dataset.", sep = ""))
   } else if (!is.null(FIPS_code) && (!is.character(FIPS_code) || nchar(FIPS_code) != 2)) {
